@@ -59,7 +59,8 @@ Geometrical features and performance metrics are both considered "as is" and aft
 For each pair <predictor, performance> we obtain a Pearson correlation coefficient and a p-value that expresses the likelihood of obtaining the observed behavior if the data is uncorrelated, i.e. the lower the p-value, the higher the likelihood of correlation. We also plot the points on a graph together with the regression line, but only if the Pearson correlation coefficient is above a given threshold (0.65).
 
 ## Results plots
-Here are the plots of the <predictor, performance> pairs that show a Pearson correlation coefficient greater than 0.65. 
+Here are the plots of the <predictor, performance> pairs that show a Pearson correlation coefficient greater than 0.65.  
+
 ![x=log(numRooms),y=log(transError.mean.mean)](plots/correlation/log-numRooms-log-transError.mean.mean.png, "x=log(numRooms),y=log(transError.mean.mean)")
 ![x=log(numRooms),y=log(transError.std.mean)](plots/correlation/log-numRooms-log-transError.std.mean.png, "x=log(numRooms),y=log(transError.std.mean)")
 ![x=log(numRooms),y=transError.mean.mean](plots/correlation/log-numRooms-none-transError.mean.mean.png,"x=log(numRooms),y=transError.mean.mean")
@@ -88,7 +89,8 @@ Here are the plots of the <predictor, performance> pairs that show a Pearson cor
 
 
 ## Results table
-Here are all the <predictor, performance> pairs with their Pearson correlation coefficient and P-Value, ordered by decreasing absolute value of their Pearson correlation coefficient.
+Here are all the <predictor, performance> pairs with their Pearson correlation coefficient and P-Value, ordered by decreasing absolute value of their Pearson correlation coefficient.  
+
 | x                      |  y                               |  Pearson          |  P-Value          | 
 |------------------------|----------------------------------|-------------------|-------------------| 
 | log(numRooms)          | log(transError.mean.mean)        | 0.776005219145    | 5.7828261094e-05  | 
