@@ -61,7 +61,7 @@ For each pair <predictor, performance> we obtain a Pearson correlation coefficie
 ## Results plots
 Here are the plots of the <predictor, performance> pairs that show a Pearson correlation coefficient greater than 0.65.  
 
-#### x=log(numRooms),y=log(transError.mean.mean)
+<center>#### x=log(numRooms),y=log(transError.mean.mean)</center>
 ![x=log(numRooms),y=log(transError.mean.mean)](plots/correlation/log-numRooms-log-transError.mean.mean.png )
 x=log(numRooms),y=log(transError.std.mean)  
 ![x=log(numRooms),y=log(transError.std.mean)](plots/correlation/log-numRooms-log-transError.std.mean.png)
