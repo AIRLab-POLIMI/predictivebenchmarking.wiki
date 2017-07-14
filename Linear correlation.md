@@ -61,78 +61,79 @@ For each pair <predictor, performance> we obtain a Pearson correlation coefficie
 ## Results plots
 Here are the plots of the <predictor, performance> pairs that show a Pearson correlation coefficient greater than 0.65.  
 
-<center>#### x=log(numRooms),y=log(transError.mean.mean)</center>
+#### x=log(numRooms),y=log(transError.mean.mean)
 ![x=log(numRooms),y=log(transError.mean.mean)](plots/correlation/log-numRooms-log-transError.mean.mean.png )
-x=log(numRooms),y=log(transError.std.mean)  
+
+#### x=log(numRooms),y=log(transError.std.mean)  
 ![x=log(numRooms),y=log(transError.std.mean)](plots/correlation/log-numRooms-log-transError.std.mean.png)
 
-x=log(numRooms),y=transError.mean.mean  
+#### x=log(numRooms),y=transError.mean.mean  
 ![x=log(numRooms),y=transError.mean.mean](plots/correlation/log-numRooms-none-transError.mean.mean.png)
 
-x=log(numRooms),y=sqrt(transError.mean.mean)  
+#### x=log(numRooms),y=sqrt(transError.mean.mean)  
 ![x=log(numRooms),y=sqrt(transError.mean.mean)](plots/correlation/log-numRooms-sqrt-transError.mean.mean.png)
 
-x=log(numRooms),y=sqrt(transError.std.mean)    
+#### x=log(numRooms),y=sqrt(transError.std.mean)    
 ![x=log(numRooms),y=sqrt(transError.std.mean)](plots/correlation/log-numRooms-sqrt-transError.std.mean.png)
 
-x=numRooms,y=log(transError.mean.mean)  
+#### x=numRooms,y=log(transError.mean.mean)  
 ![x=numRooms,y=log(transError.mean.mean)](plots/correlation/none-numRooms-log-transError.mean.mean.png)
 
-x=numRooms,y=log(transError.std.mean)  
+#### x=numRooms,y=log(transError.std.mean)  
 ![x=numRooms,y=log(transError.std.mean)](plots/correlation/none-numRooms-log-transError.std.mean.png)
 
-x=numRooms,y=transError.mean.mean  
+#### x=numRooms,y=transError.mean.mean  
 ![x=numRooms,y=transError.mean.mean](plots/correlation/none-numRooms-none-transError.mean.mean.png)
 
-x=numRooms,y=transError.std.mean  
+#### x=numRooms,y=transError.std.mean  
 ![x=numRooms,y=transError.std.mean](plots/correlation/none-numRooms-none-transError.std.mean.png)
 
-x=numRooms,y=sqrt(transError.mean.mean)  
+#### x=numRooms,y=sqrt(transError.mean.mean)  
 ![x=numRooms,y=sqrt(transError.mean.mean)](plots/correlation/none-numRooms-sqrt-transError.mean.mean.png)
 
-x=numRooms,y=sqrt(transError.std.mean)  
+#### x=numRooms,y=sqrt(transError.std.mean)  
 ![x=numRooms,y=sqrt(transError.std.mean)](plots/correlation/none-numRooms-sqrt-transError.std.mean.png)
 
-x=sqrt(numRooms),y=log(transError.mean.mean)  
+#### x=sqrt(numRooms),y=log(transError.mean.mean)  
 ![x=sqrt(numRooms),y=log(transError.mean.mean)](plots/correlation/sqrt-numRooms-log-transError.mean.mean.png)
 
-x=sqrt(numRooms),y=log(transError.std.mean)  
+#### x=sqrt(numRooms),y=log(transError.std.mean)  
 ![x=sqrt(numRooms),y=log(transError.std.mean)](plots/correlation/sqrt-numRooms-log-transError.std.mean.png)
 
-x=sqrt(numRooms),y=transError.mean.mean  
+#### x=sqrt(numRooms),y=transError.mean.mean  
 ![x=sqrt(numRooms),y=transError.mean.mean](plots/correlation/sqrt-numRooms-none-transError.mean.mean.png)
 
-x=sqrt(numRooms),y=transError.std.mean  
+#### x=sqrt(numRooms),y=transError.std.mean  
 ![x=sqrt(numRooms),y=transError.std.mean](plots/correlation/sqrt-numRooms-none-transError.std.mean.png)
 
-x=sqrt(numRooms),y=sqrt(transError.mean.mean)  
+#### x=sqrt(numRooms),y=sqrt(transError.mean.mean)  
 [x=sqrt(numRooms),y=sqrt(transError.mean.mean)](plots/correlation/sqrt-numRooms-sqrt-transError.mean.mean.png)
 
-x=sqrt(numRooms),y=sqrt(transError.std.mean)  
+#### x=sqrt(numRooms),y=sqrt(transError.std.mean)  
 ![x=sqrt(numRooms),y=sqrt(transError.std.mean)](plots/correlation/sqrt-numRooms-sqrt-transError.std.mean.png)
 
-x=log(avgRoomWallRatio),y=rotError.numSamples.mean  
+#### x=log(avgRoomWallRatio),y=rotError.numSamples.mean  
 ![x=log(avgRoomWallRatio),y=rotError.numSamples.mean](plots/correlation/log-avgRoomWallRatio-none-rotError.numSamples.mean.png)
 
-x=log(avgRoomWallRatio),y=rotError.numSamples.std  
+#### x=log(avgRoomWallRatio),y=rotError.numSamples.std  
 ![x=log(avgRoomWallRatio),y=rotError.numSamples.std](plots/correlation/log-avgRoomWallRatio-none-rotError.numSamples.std.png)
 
-x=log(avgRoomWallRatio),y=transError.numSamples.mean  
+#### x=log(avgRoomWallRatio),y=transError.numSamples.mean  
 ![x=log(avgRoomWallRatio),y=transError.numSamples.mean](plots/correlation/log-avgRoomWallRatio-none-transError.numSamples.mean.png)
 
-x=log(avgRoomWallRatio),y=transError.numSamples.std  
+#### x=log(avgRoomWallRatio),y=transError.numSamples.std  
 ![x=log(avgRoomWallRatio),y=transError.numSamples.std](plots/correlation/log-avgRoomWallRatio-none-transError.numSamples.std.png)
 
-x=log(avgRoomWallRatio),y=sqrt(rootError.numSamples.mean)  
+#### x=log(avgRoomWallRatio),y=sqrt(rootError.numSamples.mean)  
 ![x=log(avgRoomWallRatio),y=sqrt(rootError.numSamples.mean)](plots/correlation/log-avgRoomWallRatio-sqrt-rotError.numSamples.mean.png)
 
-x=log(avgRoomWallRatio),y=sqrt(rotError.numSamples.std)  
+#### x=log(avgRoomWallRatio),y=sqrt(rotError.numSamples.std)  
 ![x=log(avgRoomWallRatio),y=sqrt(rotError.numSamples.std)](plots/correlation/log-avgRoomWallRatio-sqrt-rotError.numSamples.std.png)
 
-x=log(avgRoomWallRatio),y=sqrt(transError.numSamples.mean)  
+#### x=log(avgRoomWallRatio),y=sqrt(transError.numSamples.mean)  
 ![x=log(avgRoomWallRatio),y=sqrt(transError.numSamples.mean)](plots/correlation/log-avgRoomWallRatio-sqrt-transError.numSamples.mean.png)
 
-x=log(avgRoomWallRatio),y=sqrt(transError.numSamples.std)  
+#### x=log(avgRoomWallRatio),y=sqrt(transError.numSamples.std)  
 ![x=log(avgRoomWallRatio),y=sqrt(transError.numSamples.std)](plots/correlation/log-avgRoomWallRatio-sqrt-transError.numSamples.std.png)
 
 
