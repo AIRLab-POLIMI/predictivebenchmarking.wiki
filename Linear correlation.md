@@ -4,18 +4,18 @@
 Linear correlation is the simplest kind of correlation between two variables, as it simply expresses whether or not the co-evolution of two variables can be described by a linear law.
 
 ## Description
-The analysis consists of four steps: 
-1. Computation of the metric evaluator performance measures
-2. Collection of the metric evaluator performance statistics
-3. Extraction of the geometrical features 
-4. Correlation
+The analysis consists of four steps:  
+1. Computation of the metric evaluator performance measures  
+2. Collection of the metric evaluator performance statistics  
+3. Extraction of the geometrical features  
+4. Correlation  
 
 ### Computation of the metric evaluator performance measures
-The goal of this phase is to compute a set of measures that summarise the performance of a given SLAM algorithm on each dataset, as described by the Freiburg metric evaluator. 
-For each dataset in the collection, several stage simulation runs are performed. Each of them is then evaluated by the metric evaluator, computing both translational and rotational errors, in the following way:
+The goal of this phase is to compute a set of measures that summarise the performance of a given SLAM algorithm on each dataset, as described by the Freiburg metric evaluator.   
+For each dataset in the collection, several stage simulation runs are performed. Each of them is then evaluated by the metric evaluator, computing both translational and rotational errors, in the following way:  
 1. A first evaluation is performed on a reduced set of 500 randomly extracted relations to assess the error variance; 
 2. A new evaluation is performed on a more comprehensive set that contains a number of randomly extracted relations that is proportional to the estimated error variance. 
-As a result of these two operations, we obtain the following performance statistics: mean, standard deviation, min, max for both translational and rotational error. The number of sampled relations is also recorded. 
+As a result of these two operations, we obtain the following performance statistics: mean, standard deviation, min, max for both translational and rotational error. The number of sampled relations is also recorded.   
 From now on, we only consider mean and standard deviation of both the translational and rotational error, together with the cardinality of the random set of relations, as the min and max values are not so informative. 
 
 ### Collection of the metric evaluator performance statistics
