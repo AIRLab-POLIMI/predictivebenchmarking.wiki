@@ -13,7 +13,8 @@ The analysis consists of four steps:
 
 ### Computation of the metric evaluator performance measures
 The goal of this phase is to compute a set of measures that summarise the performance of a given SLAM algorithm on each dataset, as described by the Freiburg metric evaluator.     
-For each dataset in the collection, several stage simulation runs are performed. Each of them is then evaluated by the metric evaluator, computing both translational and rotational errors, in the following way:  
+For each dataset in the collection, several stage simulation runs are performed. Each of them is then evaluated by the metric evaluator, computing both translational and rotational errors, in the following way:
+
 1. A first evaluation is performed on a reduced set of 500 randomly extracted relations to assess the error variance;   
 2. A new evaluation is performed on a more comprehensive set that contains a number of randomly extracted relations that is proportional to the estimated error variance.
 
@@ -45,14 +46,14 @@ The result of this phase is a series of statistics that concisely describe the a
 The goal of this phase is to extract a number of relevant geometrical features from the ground truth image of a dataset, in order to subsequently try to correlate them with the previously collected performance metrics.   
 In order to do this, the tool invokes an existing layout extractor framework on each ground truth dataset image, obtaining an XML file that describes the structure of the analysed environment in terms of walls and rooms.   
 
-From this XML file, our tool extracts a variety of metrics, both at a local and at a global level.
+From this XML file, our tool extracts a variety of metrics, both at a local and at a global level.  
 From a local perspective, we collect the perimeter, area, longestWall/shortestWall ratio of each room - both for the room polygon and for its approximating bounding box (potentially useful for non-rectangular rooms).  
 At a global level, we collect the perimeter, area, longestWall/shortestWall ratio and the number of rooms of the whole floor.
 
 ### Correlation
 In this phase, the tool performs an extremely basic and rough correlation between the extracted geometrical features of each dataset and its performance, trying to seek a linear law.  
 For local features, an average over all the rooms is performed.  
- 
+
 Geometrical features and performance metrics are both considered "as is" and after a function transformation; for instance, the tool will not only try to correlate <numRooms, transError.mean.mean>, but also <log(numRooms), transError.mean.mean>, according to a series of specified candidate functions. This is done in an attempt to look for non-linear correlation while keeping a linear framework.  
 
 For each pair <predictor, performance> we obtain a Pearson correlation coefficient and a p-value that expresses the likelihood of obtaining the observed behavior if the data is uncorrelated, i.e. the lower the p-value, the higher the likelihood of correlation. We also plot the points on a graph together with the regression line, but only if the Pearson correlation coefficient is above a given threshold (0.5).
