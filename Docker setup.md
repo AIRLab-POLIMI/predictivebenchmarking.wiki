@@ -19,7 +19,7 @@ There are already 4 physical paths set up for this purpose in **/media/aislab/DA
 To launch a container, type in this sequence of commands (exemplified for container_1):
 ```
 sudo -s (type password)
-docker run -v /media/aislab/DATA/slampbenchmarking/container_1/runs/:/slampbenchmarking/runs -it rosimage:version1
+docker run -v /media/aislab/DATA/slampbenchmarking/container_1/runs/:/slampbenchmarking/runs/ -it rosimage:version1
 ```
 At this point, you will be logged in as root into the container. To launch the exploration, type in the usual commands:
 ```
