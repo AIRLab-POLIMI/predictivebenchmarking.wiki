@@ -48,7 +48,7 @@ To launch an additional bash shell within an existing container, simply type the
 ```
 docker exec -it container_number bash 
 ```
-At this point, it is possible to see the processes running within the container with the usual `ps`` comman`d, and to terminate them with `killall`.
+At this point, it is possible to see the processes running within the container with the usual `ps` command, and to terminate them with `killall`.
 
 ## Commit changes 
 If some changes are made to the content of a container that have to be made permanent and survive the container's termination, they have to be committed to the docker image.  
