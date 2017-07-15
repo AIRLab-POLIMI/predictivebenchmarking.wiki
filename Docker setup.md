@@ -5,7 +5,7 @@ This wiki page aims to summarise, in a concise but complete manner, the configur
 
 ## The docker image
 A docker image is essentially the equivalent of a VirtualBox virtual hard drive image. It contains all the binaries and the data that are necessary to run the desired virtualised application instance.  
-In our case, the docker image is calles rosimage:version1 and contains a full ros-core installation, augmented with all the additional modules and packages required by the slampbenchmarking tool. It also contains the slampbenchmarking directory, as cloned from the repository.  
+In our case, the docker image is calles **rosimage:version1** and contains a full ros-core installation, augmented with all the additional modules and packages required by the slampbenchmarking tool. It also contains the slampbenchmarking directory, as cloned from the repository.  
 There are a couple of small differences compared to the slampbenchmarking project found on the repository, namely that there is now a revised exploreambient_headless.launch file that is launched by launch.py instead of exploreambient.launch. This launch file avoids launching RVIZ and also launches Stage in headless mode by means of the -g option. This is necessary because Docker, as it is, does not directly support graphical applications.
 
 ## The docker execution environment
