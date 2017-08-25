@@ -69,7 +69,8 @@ A manual inspection of the runs has shown that, with few exceptions, the perform
 
 To the moment, we have explored only the possibility of linear correlation between pairs of variable, which leaves open the possibility of expanding to the non-linear realm and to multiple variables correlation, for instance using SVMs.   
 
-A visual inspection of the plots has however already shown some interesting points:
+A visual inspection of the plots has however already shown some interesting points:  
+
 * the measures of diameter and radius on the topological graph don't show any recognizable correlation with any of the performance measures, not only from a linear point of view (which would be obvious, given that they are integer measures) but also visually (0.25 Pearson correlation coefficient + there is no visual pattern, they seem to be randomly distributed).  
 * the average shortest path lenght on the topological graph also doesn't correlate with any of the performance measures, not only in terms of linearity (< 0.15 Pearson correlation coefficient) but also visually, as points are essentially distributed as clouds.   
 * the measures of average katz and eigenvalues centrality on the topological graph show some signs of correlation, albeit not very significantly so, with the average of the mean transational error (about -0.5 Pearson correlation coefficient); in this case a feeble negative trend can be observed, so that to higher values of the average katz and eigenvector centrality correspond lower values of the error.   
