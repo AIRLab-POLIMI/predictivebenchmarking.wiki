@@ -50,6 +50,68 @@ From this XML file, our tool extracts a variety of metrics, both at a **local** 
 From a local perspective, we collect the **perimeter, area, longestWall/shortestWall ratio of each room** - both for the room polygon and for its approximating bounding box (potentially useful for non-rectangular rooms).  
 At a global level, we collect the **perimeter, area, longestWall/shortestWall ratio and the number of rooms of the whole floor**.
 
+### Extraction of the topological features
+In addition to the geometrical features extracted in the previous step, we also exploit the same layout extractor framework to obtain some information about the topology of each environment.  
+The starting point is the same as before, but instead of just identifying rooms as separate entities we now build a full topological graph, where each room is a node and and an edge between any two nodes represents the existence of a door or passage between the two corresponding rooms.  
+The algorithm receives in input the list of identified rooms and the ground truth image of each dataset and proceeds in two steps:  
+* First, it identifies bordering rooms, i.e. rooms that share a wall. This is accomplished by creating a rectangle that is half a meter wide/long (according to the orientation of the wall) for each wall of each room and looking for intersections between walls belonging to different rooms.
+* Second, it classifies bordering rooms between connected rooms, i.e. rooms that are directly reachable from one another through a door or a passage, and plain bordering rooms, i.e. rooms that just happen to be neighbors but with no direct connection between them. This is accomplished by creating a masked version of the ground truth image in which only the area associated with the two rooms is left visible, while everything else is set to black, and performing a floodfill from the representative point of one of the two rooms. If the representative point of the other room gets colored, then the two rooms are connected.
+
+Once the topological graph has been identified, we are able to extract several features that can potentially help us create a better model: radius, diameter, average shortest path length, number of nodes, number of edges, density, average and standard deviation of betweenness/closeness/eigenvector/katz centrality.
+
+### Extraction of the voronoi features
+Finally, we also build for each dataset a voronoi graph that essentially acts as a skeletonized version of the environment. The graph is built starting from a ground truth image of the environment according to the algorithm implemented by [inserire nomi paper bormann] in the ipa_room_segmentation ROS package.  
+Once the graph is visually extracted as an image, we then apply several post processing measures to shrink it down to an actual usable graph:  
+* first, we use opencv to perform a dilation operation on the voronoi graph image
+* then, we run skimage skeletonization method on top of the dilated image to reconstruct a version of the voronoi graph image where each line is exactly one pixel wide with no imperfections
+* after that, we consider each pixel as a node and we add an edge between two nodes if the two corresponding pixels are close to each other (meaning that one sits within the 3x3 pixel area centered around the other)
+* as this still produces a huge graph, we perform a first stage of graph sparsification by removing all 'pass-through' nodes, i.e. nodes that have exactly two neighbors, replacing them with an edge that connects their neighbors whose weight is the sum of the weights of the original edges it's replacing. 
+* finally, we apply a node contraction/clustering algorithm in which nodes that correspond to pixels that are geometrically closer than 0.2 meters in the voronoi graph image are fused together in a single representative node
+
+Once the voronoi graph has been identified, we are able to extract the same set of features that we also extracted for the topological graph: radius, diameter, average shortest path length, number of nodes, number of edges, density, average and standard deviation of betweenness/closeness/eigenvector/katz centrality.  
+
+With the voronoi graph, however, we can also do something much more ambitious: we can try to approximate the real path followed by the robot in the stage simulation with a custom graph exploration strategy.  
+
+### Voronoi exploration algorithm
+```python
+def exploreVoronoiGraph(VG, TG, myDataset, image, gtImage, start, voronoiNodesMap, voronoiNodesReverseMap, laserLength, scale, speed, topNVisitedNodes):
+	# set every node as 'not seen' and with zero visits
+	initNodeVisitedStatus(VG)
+	# initialize counting variables
+	height, width = image.shape
+	totalNodes = len(VG.nodes())
+	currentPixel = start
+	numVisitedNodes = 0
+	numSeenNodes = 0
+	totalDistance = 0
+	# line-of-sight: identify and mark as 'seen' the pixels that are visible from the current location
+	visibleNodes, nseen = lineOfSight(VG, TG, image, gtImage, totalNodes, currentPixel, (currentPixel[0]+1,currentPixel[1]), voronoiNodesMap, voronoiNodesReverseMap, laserLength)
+	numSeenNodes += nseen
+	# we proceed until we've seen every single node of the graph 
+	while numSeenNodes < totalNodes:
+		# and until then, we keep looking for the next frontier (shortest euclidean distance from current location)
+		nearestPixel = retrieveNearestFrontier(image, currentPixel)
+		nearestNode = voronoiNodesMap[height-nearestPixel[0], nearestPixel[1]]
+		currentNode = voronoiNodesMap[height-currentPixel[0], currentPixel[1]]
+		# then, we follow the shortest path that connects our current location to the identified frontier
+		shortest_path = nx.shortest_path(VG, currentNode, nearestNode)
+		for n in shortest_path:
+			# each node of the path gets visited and its neighboring nodes in line-of-sight are marked as 'seen'
+			previousPixel = currentPixel
+			previousNode = currentNode
+			currentPixel = (height-voronoiNodesReverseMap[n][0],voronoiNodesReverseMap[n][1])
+			currentNode = n
+			visibleNodes, nseen = lineOfSight(VG, TG, image, gtImage, totalNodes,currentPixel, previousPixel, voronoiNodesMap, voronoiNodesReverseMap, laserLength)
+			# add to the number of seen nodes the new ones we have actually seen in line of sight
+			numSeenNodes += nseen
+			# and increase the number of times this current node has been visited
+			VG.node[n]['nvisits'] += 1
+			numVisitedNodes += 1
+			# finally, increase the total travelled distance by the amount joining two consecutive nodes on the path
+			totalDistance += node_distance(VG,previousNode,currentNode)
+		currentPixel = nearestPixel
+	return totalDistance/scale, sum(getTopVisitedNodes(VG,topNVisitedNodes))
+
 ### Correlation
 In this phase, the tool performs an extremely basic and rough correlation between the extracted geometrical features of each dataset and its performance, trying to seek a linear law.  
 For local features, an average over all the rooms is performed.  
@@ -72,7 +134,7 @@ To the moment, we have explored only the possibility of linear correlation betwe
 A visual inspection of the plots has however already shown some interesting points:  
 
 * the measures of diameter and radius on the topological graph don't show any recognizable correlation with any of the performance measures, not only from a linear point of view (which would be obvious, given that they are integer measures) but also visually (0.25 Pearson correlation coefficient + there is no visual pattern, they seem to be randomly distributed).  
-* the average shortest path lenght on the topological graph also doesn't correlate with any of the performance measures, not only in terms of linearity (< 0.15 Pearson correlation coefficient) but also visually, as points are essentially distributed as clouds.   
+* the average shortest path length on the topological graph also doesn't correlate with any of the performance measures, not only in terms of linearity (< 0.15 Pearson correlation coefficient) but also visually, as points are essentially distributed as clouds.   
 * the measures of average katz and eigenvalues centrality on the topological graph show some signs of correlation, albeit not very significantly so, with the average of the mean transational error (about -0.5 Pearson correlation coefficient); in this case a feeble negative trend can be observed, so that to higher values of the average katz and eigenvector centrality correspond lower values of the error.   
 * the above trend is much less evident considering the measures of average closeness and betweenness centrality instead, whose correlation plots w.r.t. the mean transational error appear as clouds of points; the Pearson correlation coefficient in this case is under 0.35 in absolute value. The standard deviation of the betweenness centrality shows some correlation with the average mean transational error though, having a Pearson correlation coefficient of -0.462.  
 * the measure of density on the topological graph also shows some signs of correlation with the average of the mean transational errors, having a Pearson correlation coefficient of -0.549.  
