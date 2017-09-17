@@ -53,7 +53,8 @@ At a global level, we collect the **perimeter, area, longestWall/shortestWall ra
 ### Extraction of the topological features
 In addition to the geometrical features extracted in the previous step, we also exploit the same layout extractor framework to obtain some information about the topology of each environment.  
 The starting point is the same as before, but instead of just identifying rooms as separate entities we now build a full topological graph, where each room is a node and and an edge between any two nodes represents the existence of a door or passage between the two corresponding rooms.  
-The algorithm receives in input the list of identified rooms and the ground truth image of each dataset and proceeds in two steps:  
+The algorithm receives in input the list of identified rooms and the ground truth image of each dataset and proceeds in two steps:   
+
 * First, it identifies bordering rooms, i.e. rooms that share a wall. This is accomplished by creating a rectangle that is half a meter wide/long (according to the orientation of the wall) for each wall of each room and looking for intersections between walls belonging to different rooms.
 * Second, it classifies bordering rooms between connected rooms, i.e. rooms that are directly reachable from one another through a door or a passage, and plain bordering rooms, i.e. rooms that just happen to be neighbors but with no direct connection between them. This is accomplished by creating a masked version of the ground truth image in which only the area associated with the two rooms is left visible, while everything else is set to black, and performing a floodfill from the representative point of one of the two rooms. If the representative point of the other room gets colored, then the two rooms are connected.
 
@@ -62,6 +63,7 @@ Once the topological graph has been identified, we are able to extract several f
 ### Extraction of the voronoi features
 Finally, we also build for each dataset a voronoi graph that essentially acts as a skeletonized version of the environment. The graph is built starting from a ground truth image of the environment according to the algorithm implemented by [inserire nomi paper bormann] in the ipa_room_segmentation ROS package.  
 Once the graph is visually extracted as an image, we then apply several post processing measures to shrink it down to an actual usable graph:  
+
 * first, we use opencv to perform a dilation operation on the voronoi graph image
 * then, we run skimage skeletonization method on top of the dilated image to reconstruct a version of the voronoi graph image where each line is exactly one pixel wide with no imperfections
 * after that, we consider each pixel as a node and we add an edge between two nodes if the two corresponding pixels are close to each other (meaning that one sits within the 3x3 pixel area centered around the other)
