@@ -75,7 +75,7 @@ Once the voronoi graph has been identified, we are able to extract the same set 
 With the voronoi graph, however, we can also do something much more ambitious: we can try to approximate the real path followed by the robot in the stage simulation with a custom graph exploration strategy.  
 
 ### Voronoi exploration algorithm
-```python  
+~~~~
 
 def exploreVoronoiGraph(VG, TG, myDataset, image, gtImage, start, voronoiNodesMap, voronoiNodesReverseMap, laserLength, scale, speed, topNVisitedNodes):
 	# set every node as 'not seen' and with zero visits
@@ -114,6 +114,7 @@ def exploreVoronoiGraph(VG, TG, myDataset, image, gtImage, start, voronoiNodesMa
 			totalDistance += node_distance(VG,previousNode,currentNode)
 		currentPixel = nearestPixel
 	return totalDistance/scale, sum(getTopVisitedNodes(VG,topNVisitedNodes))
+~~~~
 
 ### Correlation
 In this phase, the tool performs an extremely basic and rough correlation between the extracted geometrical features of each dataset and its performance, trying to seek a linear law.  
