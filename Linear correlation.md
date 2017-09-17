@@ -76,6 +76,8 @@ With the voronoi graph, however, we can also do something much more ambitious: w
 
 ### Voronoi exploration algorithm
 ```python
+''' Explore the voronoi graph; return the total amount of travelled distance and the sum of the visits
+of the top N visited nodes.''' 
 def exploreVoronoiGraph(VG, TG, myDataset, image, gtImage, start, voronoiNodesMap, voronoiNodesReverseMap, laserLength, scale, speed, topNVisitedNodes):
 	# set every node as 'not seen' and with zero visits
 	initNodeVisitedStatus(VG)
@@ -113,6 +115,62 @@ def exploreVoronoiGraph(VG, TG, myDataset, image, gtImage, start, voronoiNodesMa
 			totalDistance += node_distance(VG,previousNode,currentNode)
 		currentPixel = nearestPixel
 	return totalDistance/scale, sum(getTopVisitedNodes(VG,topNVisitedNodes))
+
+''' Retrieve pixels that are visible in line-of-sight given the current robot location and orientation;
+then, set them to gray, set the corresponding nodes as seen and return them.'''
+def lineOfSight(VG, TG, image, gtImage, totalNodes, currentPixel, previousPixel, voronoiNodesMap, voronoiNodesReverseMap, laserLength):
+	height, width = image.shape
+	visiblePixels = retrieveVisiblePixels(TG, image, gtImage, totalNodes, currentPixel, previousPixel, laserLength)
+	visibleNodes = pixelsToNodes(visiblePixels, voronoiNodesMap, height)
+	markVisiblePixelsAsVisited(image, visiblePixels)
+	nseen = markVisibleNodesAsVisited(VG, visibleNodes)
+	return visibleNodes, nseen
+
+''' Return the nearest frontier, in euclidean distance, from the current robot location.''' 
+def retrieveNearestFrontier(img, currentPixel):
+    black_pixels = np.argwhere(img == 0)
+    distances = np.sqrt((black_pixels[:,0] - currentPixel[0]) ** 2 + (black_pixels[:,1] - currentPixel[1]) ** 2)
+    nearest_index = np.argmin(distances)
+    return black_pixels[nearest_index]
+
+''' Retrieves all pixels that are within a certain range from the current pixel and that
+are within the simulated field of view of the laser scanner. '''
+def retrieveNearbyPixels(TG, image, currentPixel, previousPixel, laserLength):
+	# Retrieve all black pixels (black = occupied)
+	black_pixels = np.argwhere(image == 0)
+	# Compute the orientation of the robot
+	ref_angle = math.atan2(currentPixel[0]-previousPixel[0], currentPixel[1]-previousPixel[1])
+	# Correct for negative angles
+	if ref_angle < 0:
+		ref_angle += 2*np.pi
+	# Compute the distance between the current pixel and every other black pixel
+	distances = np.sqrt((black_pixels[:,0] - currentPixel[0]) ** 2 + (black_pixels[:,1] - currentPixel[1]) ** 2)
+	# Compute the relative orientation 
+	angles = np.arctan2(black_pixels[:,0] - currentPixel[0], black_pixels[:,1]-currentPixel[1])
+	angles = [a if a > 0 else a+2*np.pi for a in angles]
+	lgt = len(distances)
+	# Return only those pixels that are within the laser range and field of view
+	indices = [i for i in range(0, lgt) if distances[i] < laserLength and (np.pi - math.fabs(math.fabs(ref_angle - angles[i]) - np.pi))<3.0/4.0*np.pi]
+	return black_pixels[indices]
+
+''' Retrieves all pixels that are visible from the current robot location and orientation.
+A pixel is considered to be visible if three conditions hold:
+- it is within the laser range
+- it is within the laser field of view
+- there are no other black pixels on the line connecting it to the current robot location '''
+def retrieveVisiblePixels(TG, image, gtImage, totalNodes, currentPixel, previousPixel, laserLength):
+	height, width = image.shape
+	# Retrieve candidate pixels 
+	nearbyPixels = retrieveNearbyPixels(TG, image, currentPixel, previousPixel, laserLength)
+	visiblePixels = []
+	# If two black pixels are visible from each other, it means no other obstacle (black pixel) stands
+	# between them
+	for p in nearbyPixels:
+		pixelsAlongLine = createLineIterator([currentPixel[1],currentPixel[0]],[p[1],p[0]],gtImage)
+		black_pixels = np.argwhere(pixelsAlongLine == 0)
+		if len(black_pixels)==0:
+			visiblePixels.append(p)
+	return visiblePixels
 ```
 
 ### Correlation
