@@ -19,7 +19,7 @@ This file contains the definition of the basic properties of the virtual laser /
 Despite the name, the simulated device is not an Hokuyo laser, which would work over very limited distances, but rather a SICK laser designed for indoor operations. More specifically, the simulations for the training set have been performed assuming the usage of a SICK LMS 100-1000 laser; we hereby list its main properties:  
 
 * The **range** property defines the boundaries within which the laser is able to perceive objects. It is defined as a two-element array: [min_distance max_distance], with distance expressed in meters. As an approximation of the LMS 100-1000 laser, this property is set to [0 80].  
-* The **fov** property defines the field of view of the laser, i.e. the overall symmetrical angle within which the laser is able to perceive objects. Please note that also this property is measured in degrees, not radians. For the LMS-1000 laser, this is 270 degrees.  
+* The **fov** property defines the field of view of the laser, i.e. the overall symmetrical angle within which the laser is able to perceive objects. Please note that also this property is measured in degrees, not radians. For the LMS 100-1000 laser, this is 270 degrees.  
 * The **samples** property defines the granularity of the perceptions taken by the laser within its field of view. For instance, a value of 180 with a fov of 180 degrees implies a sensibility of 1 degree. For LMS 100-1000, this parameter is set to 540, to properly simulate the laser sensibility of 0.5 degrees.
 
 ## Compilation process and dependencies 
