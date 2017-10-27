@@ -9,6 +9,7 @@ The Stage robot simulator provides a virtual world populated by mobile robots an
 ### P3AT.inc
 This file contains the definition of the basic properties of the virtual differential robot that Stage simulates. It is based around the Pioneer 3-AT robotic platform.  
 There are a few important parameters that must be configured for Stage to effectively simulate a differential robot:  
+
 * Localization can be set either to **odom** or to **gps**. Set it to **gps** to provide ROS impossibly accurate pose readings. For normal operation, this property must be set to **odom** in order to properly simulate the presence of noise in the odometry readings.  
 * The odometry error is configured via the **odom_error** property. In the latest implementation of the Stage simulator, it is defined as an array of four components: [x y z theta] in this order. Each component represents the amount of error that is introduced in the integration process on top of the actual position. For instance, a 0.01 value over x implies that for every meter travelled by the robot, the odometry estimate of the robot pose will be off by 1 centimeter (i.e. the robot thinks it's travelled 1.01 meters). Please note that the theta parameter is **not express in radians, but rather in degrees**. **Pay extra care** to this property, as it is defined in the strangest and most conflicting way possible by existing Stage documentation. In some places, it is stated that this property takes 6 parameters to describe the mean and standard deviation of a gaussian error applied to the odometry estimation. In other places, it is implied that this property is then used to compute a random odometry error between -MAX/2 and +MAX/2 for each parameter. **Neither of these approaches is true in the current version of the Stage robot simulator**. 
 ** The velocity bounds, acceleration bounds, robot size and laser position are set to realistically simulate a Pioneer 3-AT robot and to allow full explorations of environments even through narrow doors. Please note that the laser position has a negative z to avoid introducing simulation errors due to incorrectly perceived objects. 
@@ -23,7 +24,7 @@ Despite the name, the simulated device is not an Hokuyo laser, which would work 
 
 ## Compilation process and dependencies 
 The RPPF tool suite is meant to be as self-contained as possible, but there are a couple of important steps that must be manually executed to use it.
-  
+
 * A full installation of ROS must be performed. The RPPF is built around, and tested with, the **kinetic** ROS distribution. Do not use it with earlier versions of ROS. Pay extra care when using with future versions of ROS, as compatibility issues may arise for certain packages.  
 * The following packages are absolutely mandatory for the RPPF to work and must be installed manually according to the package manager used on the host operating system: ros-kinetic-stage ros-kinetic-stage-ros ros-kinetic-opengm ros-kinetic-opencv3 ros-kinetic-libdlib [insert others, don't remember them all ATM].  
 * Depending on the ROS repository you use, ros-kinetic-libdlib may or may not be available for installation via APT on Ubuntu. If not, use the deb file included in the src directory for the x86_64 architecture.  
