@@ -23,7 +23,7 @@ Despite the name, the simulated device is not an Hokuyo laser, which would work 
 * The **samples** property defines the granularity of the perceptions taken by the laser within its field of view. For instance, a value of 180 with a fov of 180 degrees implies a sensibility of 1 degree. For LMS 100-1000, this parameter is set to 540, to properly simulate the laser sensibility of 0.5 degrees.
 
 ## Compilation process and dependencies 
-The RPPF tool suite is meant to be as self-contained as possible, but there are a couple of important steps that must be manually executed to use it.
+The RPPF tool suite is meant to be as self-contained as possible, but there are a few important steps that must be manually executed to use it.
 
 * A full installation of ROS must be performed. The RPPF is built around, and tested with, the **kinetic** ROS distribution. Do not use it with earlier versions of ROS. Pay extra care when using with future versions of ROS, as compatibility issues may arise for certain packages.  
 * The following packages are absolutely mandatory for the RPPF to work and must be installed manually according to the package manager used on the host operating system: ros-kinetic-stage ros-kinetic-stage-ros ros-kinetic-opengm ros-kinetic-opencv3 ros-kinetic-libdlib [insert others, don't remember them all ATM].  
