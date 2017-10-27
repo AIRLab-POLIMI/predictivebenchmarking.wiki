@@ -16,12 +16,14 @@ There are a few important parameters that must be configured for Stage to effect
 ### Hokuyo.inc
 This file contains the definition of the basic properties of the virtual laser / range finder that the virtual robot is equipped with.  
 Despite the name, the simulated device is not an Hokuyo laser, which would work over very limited distances, but rather a SICK laser designed for indoor operations. More specifically, the simulations for the training set have been performed assuming the usage of a SICK LMS 100-1000 laser; we hereby list its main properties:  
+
 * The **range** property defines the boundaries within which the laser is able to perceive objects. It is defined as a two-element array: [min_distance max_distance], with distance expressed in meters. As an approximation of the LMS 100-1000 laser, this property is set to [0 80].  
 * The **fov** property defines the field of view of the laser, i.e. the overall symmetrical angle within which the laser is able to perceive objects. Please note that also this property is measured in degrees, not radians. For the LMS-1000 laser, this is 270 degrees.  
 * The **samples** property defines the granularity of the perceptions taken by the laser within its field of view. For instance, a value of 180 with a fov of 180 degrees implies a sensibility of 1 degree. For LMS 100-1000, this parameter is set to 540, to properly simulate the laser sensibility of 0.5 degrees.
 
 ## Compilation process and dependencies 
-The RPPF tool suite is meant to be as self-contained as possible, but there are a couple of important steps that must be manually executed to use it.  
+The RPPF tool suite is meant to be as self-contained as possible, but there are a couple of important steps that must be manually executed to use it.
+  
 * A full installation of ROS must be performed. The RPPF is built around, and tested with, the **kinetic** ROS distribution. Do not use it with earlier versions of ROS. Pay extra care when using with future versions of ROS, as compatibility issues may arise for certain packages.  
 * The following packages are absolutely mandatory for the RPPF to work and must be installed manually according to the package manager used on the host operating system: ros-kinetic-stage ros-kinetic-stage-ros ros-kinetic-opengm ros-kinetic-opencv3 ros-kinetic-libdlib [insert others, don't remember them all ATM].  
 * Depending on the ROS repository you use, ros-kinetic-libdlib may or may not be available for installation via APT on Ubuntu. If not, use the deb file included in the src directory for the x86_64 architecture.  
