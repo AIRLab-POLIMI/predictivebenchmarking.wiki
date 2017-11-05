@@ -1,7 +1,7 @@
 # Introduction
 This wiki page describes the syntax and proper usage of each of the tools that form the Robotic Performance Prediction Framework (RPPF). The tools list is organized in sections according to the directory each tool belongs to; within each section, the tools are listed in alphabetical order.
 
-# Folder list
+***
 ## python
 
 #### addMITScale.py
@@ -75,6 +75,7 @@ Under normal conditions, there is no need to manually execute this component, as
 Syntax: ```python xmlToWorld.py <xml_input_folder> <world_output_folder>```  
 Usage: for each XML file inside the specified ```<xml_input_folder>```, this tool produces a corresponding .world file inside ```<world_output_folder>```.
 
+***
 ## predictor
 
 #### analyzer.py  
@@ -89,6 +90,7 @@ It requires the following parameters:
 * <plot_folder> is the output folder in which the tool stores the results of the correlation analyses performed on the training dataset. It contains a <correlation> folder, which in turn contains a plot of the linear correlation for each <predictor, predicted_metric> pair, and a <corrStats.csv> file that summarises those results, ordered in descending order of r^2 value;  
 * <datasets_to_predict_folder> is the folder in which all the data related to the datasets of the test set for which the tool must perform predictions is stored. At the top level, it must contain a <datasetname.world> and a <datasetname.png> file for each dataset that is comprised in the test set. Additionally, it must contain a <voronoi> folder, which in turn must contain an <images> folder and a <pickle> folder organized in the same way as the training voronoi folder.  
 
+***
 ## /devel/lib/ipa_room_segmentation  
 Note: this is a temporary path that is only available after compilation. The binaries in this path should be moved into a more appropriate permanent folder once the work on the RPPF is done.  
 
