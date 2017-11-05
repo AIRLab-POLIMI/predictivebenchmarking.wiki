@@ -24,9 +24,9 @@ Usage: this tool aggregates the performance data of the individual runs for each
 ### compare_images.py
 Usage: this module is part of the RPPF autonomous exploration system and is not meant to be invoked manually. It performs a bitmap comparison between two snapshots of the same virtual environment at different time points and computes a metric that describes how much the two are different.
 
-### csv_to_rosbag.py
-Syntax: ```python <ground_truth_csv_file> <odometry_csv_file> <laser_csv_file> <output_bag_path>```
-Usage: this tool merges the ground truth, odometry and laser csv files of the RAWSEEDS Bicocca dataset into a single ROS .bag file, performing the necessary synchronisation adjustments. The resulting file is stored in <output_bag_path> with the same name of the ground truth file and can be subsequently played and inspected with the standard rosbag tool. It is an expansion of a previous work made by Martin Guenther.
+### csv_to_rosbag.py  
+Syntax: ```python <ground_truth_csv_file> <odometry_csv_file> <laser_csv_file> <output_bag_path>```  
+Usage: this tool merges the ground truth, odometry and laser csv files of the RAWSEEDS Bicocca dataset into a single ROS .bag file, performing the necessary synchronisation adjustments. The resulting file is stored in <output_bag_path> with the same name of the ground truth file and can be subsequently played and inspected with the standard rosbag tool. It is an expansion of a previous work made by Martin Guenther.  
 
 ### generateAll.py
 Syntax: ```python generateAll.py <folder_of_individual_output_run> [True|False]>```  
@@ -55,8 +55,8 @@ Usage: plots the XML files contained in ```<xml_input_path>``` in ```<output_pat
 Syntax: ```python plot_GT.py <xml_input_path> <output_path> [True|False]```  
 Usage: plots the XML files contained in ```<xml_input_path>``` in ```<output_path>```. If the third parameter is True (default: True), the axes are removed from the plot; otherwise they are kept.
 
-### quatToEulerGT.py
-Syntax: ```python <original_quaternion_csv_ground_truth_file> <slam_log_file>```
+### quatToEulerGT.py  
+Syntax: ```python <original_quaternion_csv_ground_truth_file> <slam_log_file>```  
 Usage: this tool converts the ground truth txt file format used by the vision.in.tum.de datasets into a .log file that can be used with generateAll.py. Not only it converts the original quaternion-based angle representation into a euler-based one, it also realignes and rotates the ground truth reference frame to match the one used by the SLAM representation in order to allow meaningful comparisons. **NOTE**: this is a highly experimental tool! As we lack a formal and complete definition of the rototranslation required to align the two frames, the value of the angle must be either determined by hand and guesswork or by using the experimental angle estimation routine included in the script; however, even the latter approach requires manual handwork, in that it is necessary to specify a pair of matching timestamp lines in the two files to estimate the angle difference.  
 
 ### rescaler.py
@@ -78,8 +78,8 @@ Usage: for each XML file inside the specified ```<xml_input_folder>```, this too
 
 ## predictor
 
-### analyzer.py
-Syntax: ```python analyzer.py <runs_folder> <layouts_folder> <voronoi_folder> <world_folder> <plot_folder> <datasets_to_predict_folder>```
+### analyzer.py  
+Syntax: ```python analyzer.py <runs_folder> <layouts_folder> <voronoi_folder> <world_folder> <plot_folder> <datasets_to_predict_folder>```  
 Usage: this is the main tool of the RPPF. Its task is to analyze the error data of the different runs of the training datasets, correlate it with properties extracted from such datasets, build a prediction model and use it to predict the error data of the desired test datasets.  
 It requires the following parameters:  
 
@@ -90,9 +90,9 @@ It requires the following parameters:
 * <plot_folder> is the output folder in which the tool stores the results of the correlation analyses performed on the training dataset. It contains a <correlation> folder, which in turn contains a plot of the linear correlation for each <predictor, predicted_metric> pair, and a <corrStats.csv> file that summarises those results, ordered in descending order of r^2 value;  
 * <datasets_to_predict_folder> is the folder in which all the data related to the datasets of the test set for which the tool must perform predictions is stored. At the top level, it must contain a <datasetname.world> and a <datasetname.png> file for each dataset that is comprised in the test set. Additionally, it must contain a <voronoi> folder, which in turn must contain an <images> folder and a <pickle> folder organized in the same way as the training voronoi folder.  
 
-## /devel/lib/ipa_room_segmentation
-Note: this is a temporary path that is only available after compilation. The binaries in this path should be moved into a more appropriate permanent folder once the work on the RPPF is done.
+## /devel/lib/ipa_room_segmentation  
+Note: this is a temporary path that is only available after compilation. The binaries in this path should be moved into a more appropriate permanent folder once the work on the RPPF is done.  
 
-### voronoi_extractor
-Syntax: ```./voronoi_extractor <world_folder> <voronoi_folder> true|false```
+### voronoi_extractor  
+Syntax: ```./voronoi_extractor <world_folder> <voronoi_folder> true|false```  
 Usage: given a folder containing the .world and .png files of a set of environments, it extracts the corresponding voronoi graphs and stores them in <voronoi_folder>. Consequently, it is necessary that the <voronoi_folder> passed as an argument points to the folder in which the analysis tools expect the voronoi **images**, not the top level one. The third argument can be either true or false but presently can't be omitted; if true, the voronoi graph is drawn on top of the environment map, whereas if false it is drawn alone in an otherwise clean image (the former is essentially a debug option, while the latter produces the actual image expected by the analysis tool).  
