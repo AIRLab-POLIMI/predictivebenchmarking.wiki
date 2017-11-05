@@ -94,5 +94,6 @@ It requires the following parameters:
 Note: this is a temporary path that is only available after compilation. The binaries in this path should be moved into a more appropriate permanent folder once the work on the RPPF is done.  
 
 ### voronoi_extractor  
-Syntax: `./voronoi_extractor <world_folder> <voronoi_folder> true|false`  
+Syntax:  
+`./voronoi_extractor <world_folder> <voronoi_folder> true|false`  
 Usage: given a folder containing the .world and .png files of a set of environments, it extracts the corresponding voronoi graphs and stores them in <voronoi_folder>. Consequently, it is necessary that the <voronoi_folder> passed as an argument points to the folder in which the analysis tools expect the voronoi **images**, not the top level one. The third argument can be either true or false but presently can't be omitted; if true, the voronoi graph is drawn on top of the environment map, whereas if false it is drawn alone in an otherwise clean image (the former is essentially a debug option, while the latter produces the actual image expected by the analysis tool).  
