@@ -5,30 +5,30 @@ This wiki page describes the syntax and proper usage of each of the tools that f
 ## python
 
 #### addMITScale.py
-Syntax: ```python addMITScale.py <xml_input_path> <xml_output_path>```  
+Syntax: `$ python addMITScale.py <xml_input_path> <xml_output_path>`  
 Usage: this tool adds to each MIT dataset XML file stored in ```<xml_input_path>``` the missing scale parameter (which for MIT is 1 pixel = 1 meter) and stores the modified XML files in ```<xml_output_path>```.
 
 #### adjust_metric.py
-Syntax: ```python adjust_metric.py <runs_outputs_folder>```  
+Syntax: `$ python adjust_metric.py <runs_outputs_folder>`  
 Usage: this tool filters, from each run, the redundant poses that occur whenever the robot stops in a position - either to "think" or because the exploration has ended. 
 
 #### adjust_output.py
-Syntax: ```python adjust_metric.py <runs_outputs_folder>```  
+Syntax: `$ python adjust_metric.py <runs_outputs_folder>`  
 Usage: this tool removes the last line of the SLAM output log file from each run in ```<runs_outputs_folder>```, in order to avoid parsing errors due to untimely termination of the exploration process.
 
 #### avg.py
-Syntax: ```python avg.py <errors.csv>```  
+Syntax: `$ python avg.py <errors.csv>`  
 Usage: this tool aggregates the performance data of the individual runs for each of the datasets contained in the ```<errors.csv>``` (see writecsv.py below) and writes a corresponding ```<avg.csv>``` file.
 
 #### compare_images.py
 Usage: this module is part of the RPPF autonomous exploration system and is not meant to be invoked manually. It performs a bitmap comparison between two snapshots of the same virtual environment at different time points and computes a metric that describes how much the two are different.
 
 #### csv_to_rosbag.py  
-Syntax: ```python <ground_truth_csv_file> <odometry_csv_file> <laser_csv_file> <output_bag_path>```  
+Syntax: `$ python <ground_truth_csv_file> <odometry_csv_file> <laser_csv_file> <output_bag_path>`  
 Usage: this tool merges the ground truth, odometry and laser csv files of the RAWSEEDS Bicocca dataset into a single ROS .bag file, performing the necessary synchronisation adjustments. The resulting file is stored in <output_bag_path> with the same name of the ground truth file and can be subsequently played and inspected with the standard rosbag tool. It is an expansion of a previous work made by Martin Guenther.  
 
 #### generateAll.py
-Syntax: ```python generateAll.py <folder_of_individual_output_run> [True|False]>```  
+Syntax: `$ python generateAll.py <folder_of_individual_output_run> [True|False]>`  
 Usage: given the directory of an individual output run, this tool generates all the support files that are necessary for the RPPF to actually train the models and perform predictions. More specifically:  
 
 * If the second (optional) parameter is set to True, it converts the .bag ground truth trajectory data into a .log ground truth trajectory data. Otherwise, the .log file is assumed to be already present and the conversion is skipped;  
@@ -40,46 +40,46 @@ Usage: given the directory of an individual output run, this tool generates all 
 Under normal conditions, there is no need to manually execute this component, as it is automatically invoked by launch.py at the end of each exploration run. However, it can also be executed manually, for instance to compute the relations associated with existing real world datasets (e.g. the RAWSEEDS Bicocca indoor datasets).
 
 #### launch.py
-Syntax: ```python launch.py <runs_datasets_folder>```  
+Syntax: `$ python launch.py <runs_datasets_folder>`  
 Usage: given a directory containing the .world and .png files of the datasets to explore and the necessary .inc files for Stage, it launches an automatic exploration process that performs multiple autonomous explorations for each dataset. By modifying the internal parameters of this file it is possible to set the number of runs to perform for each dataset (num_runs), the amount of time to wait between snapshots (seconds_mapsave), the overall maximum number of snapshots (maxmapsave) and the threshold for the image comparison algorithm below which the exploration process is halted.
 
 #### plot_GT.py
-Syntax: ```python plot_GT.py <xml_input_path> <output_path> [True|False] [True|False]```  
+Syntax: `$ python plot_GT.py <xml_input_path> <output_path> [True|False] [True|False]`  
 Usage: plots the XML files contained in ```<xml_input_path>``` in ```<output_path>```. It supports two optional parameters:  
 
 * If the third parameter is True (default: True), the axes are removed from the plot; otherwise they are kept;  
 * If the fourth parameter is True (default: False), the topological room graph is drawn on top of the map; otherwise, it is not drawn.   
 
 #### plot_MIT.py
-Syntax: ```python plot_GT.py <xml_input_path> <output_path> [True|False]```  
+Syntax: `$ python plot_GT.py <xml_input_path> <output_path> [True|False]`  
 Usage: plots the XML files contained in ```<xml_input_path>``` in ```<output_path>```. If the third parameter is True (default: True), the axes are removed from the plot; otherwise they are kept.
 
 #### quatToEulerGT.py  
-Syntax: ```python <original_quaternion_csv_ground_truth_file> <slam_log_file>```  
+Syntax: `$ python <original_quaternion_csv_ground_truth_file> <slam_log_file>`  
 Usage: this tool converts the ground truth txt file format used by the vision.in.tum.de datasets into a .log file that can be used with generateAll.py. Not only it converts the original quaternion-based angle representation into a euler-based one, it also realignes and rotates the ground truth reference frame to match the one used by the SLAM representation in order to allow meaningful comparisons. **NOTE**: this is a highly experimental tool! As we lack a formal and complete definition of the rototranslation required to align the two frames, the value of the angle must be either determined by hand and guesswork or by using the experimental angle estimation routine included in the script; however, even the latter approach requires manual handwork, in that it is necessary to specify a pair of matching timestamp lines in the two files to estimate the angle difference.  
 
 #### rescaler.py
-Syntax: ```python rescaler.py <xml_input_path> <xml_output_path> <scale>```  
+Syntax: `$ python rescaler.py <xml_input_path> <xml_output_path> <scale>`  
 Usage: given an XML input path, it rescales all XML files in it by a factor of ```<scale>```, intended as a magnifying effect on the amount of pixels. For instance, if the original XML file has a scale of 1 pixel = 10 centimeters and a line is 200 pixels long, a scale of 2 will have the effect of turning the XML scale to 1 pixel = 5 centimeters long and the line length will be doubled to 400 pixels. It is a necessary preprocessing step in order to plot higher resolution images. It works on both "standard" XML files and MIT XML files, provided that the latter have already been preprocessed with the addMITScale.py script.
 
 #### writecsv.py
-Syntax: ```python writecsv.py <runs_output_folder>```  
+Syntax: `$ python writecsv.py <runs_output_folder>`  
 Usage: given the general runs output folder, i.e. the one containing all the explored datasets in it, it produces a summary csv file containing, for each run of each dataset, its performance measures.
 
 #### writeTextOnImage.py
-Syntax: ```python writeTextonImage.py <folder_of_individual_output_run>```  
+Syntax: `$ python writeTextonImage.py <folder_of_individual_output_run>`  
 Usage: this module is part of the RPPF autonomous exploration system and is not meant to be invoked manually. It takes the last available map snapshot from the Maps folder within ```<folder_of_individual_output_run>``` and overlays it with the value of the mean translation error, as computed by the Freiburg Metric Evaluator on the randomly sampled relations. 
 Under normal conditions, there is no need to manually execute this component, as it is automatically invoked by generateAll.py at the end of its computation. However, it can also be executed manually.
 
 #### xmlToWorld.py
-Syntax: ```python xmlToWorld.py <xml_input_folder> <world_output_folder>```  
+Syntax: `$ python xmlToWorld.py <xml_input_folder> <world_output_folder>`  
 Usage: for each XML file inside the specified ```<xml_input_folder>```, this tool produces a corresponding .world file inside ```<world_output_folder>```.
 
 ***
 ## predictor
 
 #### analyzer.py  
-Syntax: ```python analyzer.py <runs_folder> <layouts_folder> <voronoi_folder> <world_folder> <plot_folder> <datasets_to_predict_folder>```  
+Syntax: `$ python analyzer.py <runs_folder> <layouts_folder> <voronoi_folder> <world_folder> <plot_folder> <datasets_to_predict_folder>`  
 Usage: this is the main tool of the RPPF. Its task is to analyze the error data of the different runs of the training datasets, correlate it with properties extracted from such datasets, build a prediction model and use it to predict the error data of the desired test datasets.  
 It requires the following parameters:  
 
@@ -95,6 +95,5 @@ It requires the following parameters:
 Note: this is a temporary path that is only available after compilation. The binaries in this path should be moved into a more appropriate permanent folder once the work on the RPPF is done.  
 
 #### voronoi_extractor  
-Syntax:  
-`./voronoi_extractor <world_folder> <voronoi_folder> true|false`  
+Syntax: `$ ./voronoi_extractor <world_folder> <voronoi_folder> true|false`  
 Usage: given a folder containing the .world and .png files of a set of environments, it extracts the corresponding voronoi graphs and stores them in <voronoi_folder>. Consequently, it is necessary that the <voronoi_folder> passed as an argument points to the folder in which the analysis tools expect the voronoi **images**, not the top level one. The third argument can be either true or false but presently can't be omitted; if true, the voronoi graph is drawn on top of the environment map, whereas if false it is drawn alone in an otherwise clean image (the former is essentially a debug option, while the latter produces the actual image expected by the analysis tool).  
