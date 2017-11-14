@@ -69,10 +69,6 @@ where `outputfile` is where the gmapping SLAM trajectory estimate is saved and `
 * Odometry is published on the `/odom` topic and broadcasted through the `/odom` to `/base_link` transform at a 100Hz; its frame is `odom`.  
 * The SICK laser scans are published on the `/scan` topic; its frame is `laser_base`.  
 
-## Known issues  
-* There is an issue that arises when Robocom is powered by an external power supply and a step signal with `x > 0.4` is manually sent using `rosserial_core`. In this case, the robot either shuts down or reboots. The likely cause is some sort of current peak, which may be related with limitations of the power supply or with the usage of capacitors to decouple the motors controller board from the rest of the circuitry. The issue does not arise if the motors are powered by a separate 24V circuit or if the entire robot is powered by batteries.  
-* There is an issue with Joy in which the robot may experience sudden and unexpected losses of signal when controlled via joypad, in which case the last sent command is repeated for an unspecified amount of time always with the same timestamp. This issue seems to be specifically related to the Joy node; other control mechanisms, such as direct drive of the `/cmd_vel` topic via `rqt` or `move_base`, are not affected.  
-
 ## Odometry measures
 ### 1. Wheel angular velocity
 The following tests have been performed by sticking a marker made of tape to one of the wheels and counting the amount of time taken to perform a fixed number of turns.  
@@ -85,11 +81,16 @@ Test 1:
 * Sample measures from /enc = x: 0.755680441856, x: 0.759925842285, x: 0.764171242714  
 
 Test 2:  
+
 * x = 0.2 m/s  
 * 82.8 secondi  
 * 20 giri  
 * 20 * 2pi / 82.8 = 1.51767  
 * Sample measures from /enc = x: 1.51136088371, x: 1.51560628414, x: 1.50711548328  
+
+## Known issues  
+* There is an issue that arises when Robocom is powered by an external power supply and a step signal with `x > 0.4` is manually sent using `rosserial_core`. In this case, the robot either shuts down or reboots. The likely cause is some sort of current peak, which may be related with limitations of the power supply or with the usage of capacitors to decouple the motors controller board from the rest of the circuitry. The issue does not arise if the motors are powered by a separate 24V circuit or if the entire robot is powered by batteries.  
+* There is an issue with Joy in which the robot may experience sudden and unexpected losses of signal when controlled via joypad, in which case the last sent command is repeated for an unspecified amount of time always with the same timestamp. This issue seems to be specifically related to the Joy node; other control mechanisms, such as direct drive of the `/cmd_vel` topic via `rqt` or `move_base`, are not affected.  
 
 
 
