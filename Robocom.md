@@ -8,7 +8,7 @@ Robocom is equipped with a compact PC board running Ubuntu 16.04.2 LTS xenial an
 
 * Robocom2/robocom: provides the Odometry node and the launch file that coordinates the startup of the system.  
 * Robocom2/robocom_msgs: provides the Proximity msg that is internally used by NovaCore to broadcast the sonar information (currently unused, as sonars are not mounted).  
-* ros-rosserial_core: provides the routines to handle the communication with the NovaCore boards; this can be directly downloaded and updated from the ROS kinetic repository if necessary.  
+* ros-rosserial_core: provides the routines to handle the communication with the NovaCore boards; this can be directly downloaded and updated from its git repository via ```git clone https://github.com/novalabs/ros-rosserial_core.git```.  
 
 These packages should already be built and work fine. In case of updates to their source code, it is necessary to rebuild the workspace:  
 ``` 
