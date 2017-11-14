@@ -15,6 +15,10 @@ These packages should already be built and work fine. In case of updates to thei
 robocom@airlab:~/catkin_ws$ catkin_make
 robocom@airlab:~/catkin_ws$ rospack profile
 ```
+It is also a good idea to make sure that the following packages are installed:
+```
+robocom@airlab:~$ sudo apt install ros-kinetic-rosserial ros-kinetic-joy ros-kinetic-navigation ros-kinetic-teleop-twist-joy ros-kinetic-lms1xx ros-kinetic-freenect-camera
+```
 
 ## Start Robocom
 The minimal setup for Robocom is provided by the `robocom_minimal.launch` file inside the `Robocom2/robocom` package. It can be launched with the syntax:  
@@ -60,3 +64,11 @@ On the other machines, launch the nodes that are relevant to the specific applic
 user@marvin:~$ roslaunch exploreambient_robocom.launch outputfile:=/path/to/robocomOut.log log_path:=/path/to/logfiles
 ```
 where `outputfile` is where the gmapping SLAM trajectory estimate is saved and `log_path` is where the `explorer` package saves its logs.
+
+## Frames, topics etc.
+Odometry is published on the `/odom` topic and broadcasted through the `/odom` to `/base_link` transform at a 100Hz; its frame is `odom`.  
+The SICK laser scans are published on the `/scan` topic; its frame is `laser_base`.  
+
+## Known issues
+There is an issue that arises when Robocom is powered by an external power supply and a step signal with `x > 0.4` is manually sent using `rosserial_core`. In this case, the robot either shuts down or reboots. The likely cause is some sort of current peak, which may be related with limitations of the power supply or with the usage of capacitors to decouple the motors controller board from the rest of the circuitry. The issue does not arise if the motors are powered by a separate 24V circuit or if the entire robot is powered by batteries.  
+There is an issue with Joy in which the robot may experience sudden and unexpected losses of signal when controlled via joypad, in which case the last sent command is repeated for an unspecified amount of time always with the same timestamp. This issue seems to be specifically related to the Joy node; other control mechanisms, such as direct drive of the /cmd_vel topic via rqt or move_base, are not affected.  
