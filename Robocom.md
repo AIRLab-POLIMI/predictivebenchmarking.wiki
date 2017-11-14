@@ -31,7 +31,7 @@ The laser is configured to be accessible at ```192.168.1.4```.
 
 ## Setup remote control
 As one of the prerequisites of an autonomous mobile robot is the ability to roam the environment autonomously, Robocom is equipped with an on-board PC that runs a full version of ROS and that could theoretically be used to launch whatever package is required by the specific application. However, as that PC is rather underpowered, in most applications it's actually preferrable to offload the most computationally intensive tasks to an external computer. To support this scenario, Robocom is equipped with an on-board wireless router that provides WiFi connectivity via the ```robocom``` SSID. The router is also internally connected to the on-board PC and the sensors.  
-By design, ROS is perfectly capable of running on multiple machines at the same time in a completely transparent fashion. To configure a multiple machine setup, it is necessary to follow the following procedure.
+By design, ROS is perfectly capable of running on multiple machines at the same time in a completely transparent fashion. To configure a multiple machine setup, it is necessary to take the following steps.
 
 ### 1. Start the master
 There must be one and only one machine running the master, which can either be Robocom itself or an external computer. Please note that ROS expects to address machines by their hostnames. Robocom's hostname is `airlab`; for the sake of this tutorial, we'll call the other machine `marvin`.  
