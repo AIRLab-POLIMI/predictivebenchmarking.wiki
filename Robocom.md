@@ -12,13 +12,13 @@ Robocom is equipped with a compact PC board running Ubuntu 16.04.2 LTS xenial an
 
 These packages should already be built and work fine. In case of updates to their source code, it is necessary to rebuild the workspace:  
 ``` 
-$ catkin_make
-$ rospack profile
+robocom@airlab:~/catkin_ws$ catkin_make
+robocom@airlab:~/catkin_ws$ rospack profile
 ```
 
 ## Start Robocom
 The minimal setup for Robocom is provided by the `robocom_minimal.launch` file inside the `Robocom2/robocom` package. It can be launched with the syntax:  
-```roslaunch robocom robocom_minimal.launch bag:=/path/to/bagfile_to_record.bag```  
+```robocom@airlab:~$ roslaunch robocom robocom_minimal.launch bag:=/path/to/bagfile_to_record.bag```  
 This launch file:  
 
 * Starts `rosserial_core` to enable communication with the NovaCore boards;
@@ -37,25 +37,26 @@ By design, ROS is perfectly capable of running on multiple machines at the same 
 There must be one and only one machine running the master, which can either be Robocom itself or an external computer. Please note that ROS expects to address machines by their hostnames. Robocom's hostname is `airlab`; for the sake of this tutorial, we'll call the other machine `marvin`.  
 The first step is to start the master, which in this case is run on `marvin`:
 ```
-$ roscore
+user@marvin:~$ roscore
 ```  
-Depending on what kind of access is available to the different computers across which ROS is run, it may be necessary to remotely login into them via `ssh`.  
+Depending on what kind of access is available to the different computers across which ROS is run, it may be necessary to remotely login into them via `ssh` to execute these commands.  
 
 ### 2. Set the master URI
 In order to identify which machine is running the master, ROS packages lookup the `ROS_MASTER_URI` environment variable of the shell in which they are launched. The `ROS_MASTER_URI` property must be set on all computers that are cooperating to govern Robocom, in this case `airlab` and `marvin`.  
 To set the `ROS_MASTER_URI`:  
 ```
-$ export ROS_MASTER_URI=http://marvin:11311
+user@marvin:~$ export ROS_MASTER_URI=http://marvin:11311
+robocom@airlab:~$ export ROS_MASTER_URI=http://marvin:11311
 ```
 
 ### 3. Launch the packages  
 It is now sufficient to start the desired launch files on each machine.  
 On Robocom's on-board PC `airlab`, it is necessary to launch the `robocom_minimal.launch` file:
 ```
-roslaunch robocom robocom_minimal.launch bag:=/path/to/bagfile_to_record.bag
+robocom@airlab:~$ roslaunch robocom robocom_minimal.launch bag:=/path/to/bagfile_to_record.bag
 ```
 On the other machines, launch the nodes that are relevant to the specific application. As an example, we'll launch the automatic exploration launch file from the `slampbenchmarking` project:  
 ```
-roslaunch exploreambient_robocom.launch outputfile:=/path/to/robocomOut.log log_path:=/path/to/logfiles
+user@marvin:~$ roslaunch exploreambient_robocom.launch outputfile:=/path/to/robocomOut.log log_path:=/path/to/logfiles
 ```
 where `outputfile` is where the gmapping SLAM trajectory estimate is saved and `log_path` is where the `explorer` package saves its logs.
