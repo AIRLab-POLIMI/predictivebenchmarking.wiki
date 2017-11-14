@@ -17,7 +17,7 @@ $ rospack profile
 ```
 
 ## Start Robocom
-The minimal setup for Robocom is provided by the `robocom_minimal.launch` file inside the `Robocom2/robocom` package. It can be launched with the syntax: 
+The minimal setup for Robocom is provided by the `robocom_minimal.launch` file inside the `Robocom2/robocom` package. It can be launched with the syntax:  
 ```roslaunch robocom robocom_minimal.launch bag:=/path/to/bagfile_to_record.bag```  
 This launch file:  
 
