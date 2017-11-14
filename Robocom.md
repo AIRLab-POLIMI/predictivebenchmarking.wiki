@@ -83,10 +83,26 @@ Test 1:
 Test 2:  
 
 * x = 0.2 m/s  
-* 82.8 secondi  
-* 20 giri  
+* 82.8 seconds
+* 20 turns 
 * 20 * 2pi / 82.8 = 1.51767  
 * Sample measures from /enc = x: 1.51136088371, x: 1.51560628414, x: 1.50711548328  
+
+Test 3:  
+
+* x = 0.1 m/s  
+* 165.0 seconds  
+* 20 turns  
+* 20 * 2pi / 165.0 = 0.76159  
+* Sample measures from /enc = x: 0.75134981823, x: 0.759925842285, x: 0.755680441856    
+
+Test 4:  
+
+* x = 0.2 m/s  
+* 288.8 seconds  
+* 70 turns  
+* 70 * 2pi / 288.8 = 1.52293  
+* Sample measures from /enc = x: 1.51560628414, x: 0.150286996365, x: 1.51985168457  
 
 ## Known issues  
 * There is an issue that arises when Robocom is powered by an external power supply and a step signal with `x > 0.4` is manually sent using `rosserial_core`. In this case, the robot either shuts down or reboots. The likely cause is some sort of current peak, which may be related with limitations of the power supply or with the usage of capacitors to decouple the motors controller board from the rest of the circuitry. The issue does not arise if the motors are powered by a separate 24V circuit or if the entire robot is powered by batteries.  
