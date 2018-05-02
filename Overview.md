@@ -55,7 +55,7 @@ From this XML file, our tool extracts a variety of metrics, both at a **local** 
 From a local perspective, we collect the **perimeter, area, longestWall/shortestWall ratio of each room** - both for the room polygon and for its approximating bounding box (potentially useful for non-rectangular rooms).  
 At a global level, we collect the **perimeter, area, longestWall/shortestWall ratio and the number of rooms of the whole floor**.
 
-### Topological features
+#### Topological features
 In addition to the geometrical features extracted in the previous step, we also exploit the same XML files obtained with the layout reconstruction methodology of M. Calabrese and V. Arcerito to obtain information about the topology of each environment.  
 To do so, we build a topological graph of the environment, where nodes correspond to rooms and an edge between any two nodes represents the existence of a door or passage between the two corresponding rooms.  
 The algorithm to build the topological graph receives in input the list of identified rooms (as produced by the layout reconstruction method) and the ground truth image of each environment. Then, it executes the following two steps:      
@@ -65,7 +65,7 @@ The algorithm to build the topological graph receives in input the list of ident
 
 Once the topological graph has been identified, we are able to extract several features, including (but not limited to) the graph's radius, diameter, average shortest path length, number of nodes, number of edges, density, average and standard deviation of betweenness/closeness/eigenvector/katz centrality.
 
-### Structural features
+#### Structural features
 Finally, we also build for each environment a simplified, skeletonized representation of its structure in the form of a Voronoi graph. The graph is built starting from a ground truth image of the environment according to the algorithm implemented by Bormann et al. in the ipa_room_segmentation ROS package.  
 Once the graph is visually extracted as an image, we then apply several post processing measures to shrink it down to an actual usable graph:  
 
@@ -78,7 +78,7 @@ Once the Voronoi graph has been identified, we are able to extract the same set 
 
 In addition, we can also estimate the total distance and rotation that the robot would have to travel to fully explore the environment while moving exclusively along trajectories belonging to the Voronoi graph. The pseudocode for the computation of these features is included below.
 
-### Voronoi exploration algorithm
+#### Voronoi exploration algorithm
 ```python
 ''' Explore the voronoi graph; return the total amount of travelled distance and the sum of the visits
 of the top N visited nodes.''' 
