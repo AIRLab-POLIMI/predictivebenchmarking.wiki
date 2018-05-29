@@ -104,6 +104,7 @@ It requires the following parameters:
 Syntax: `$ python predictor.py <layouts_folder> <models_folder> <datasets_to_predict_folder>`  
 Usage: This is the prediction tool of the framework. Its task is to use the models obtained by the analysis tool to predict the error data of the desired test datasets.  
 It requires the following parameters:  
+
 * <layouts_folder> is the folder in which the layout information of each training dataset, as extracted by the Layout Extractor, is stored;  
 * <models_folder> is the input folder from which the tool loads the trained models')
 * <datasets_to_predict_folder> is the folder in which all the data related to the datasets of the test set for which the tool must perform predictions is stored. At the top level, it must contain a <datasetname.world> and a <datasetname.png> file for each dataset that is comprised in the test set. Additionally, it must contain a <voronoi> folder, which in turn must contain an <images> folder and a <pickle> folder organized in the same way as the training voronoi folder.    
