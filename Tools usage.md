@@ -76,11 +76,11 @@ Syntax: `$ python xmlToWorld.py <xml_input_folder> <world_output_folder>`
 Usage: for each XML file inside the specified ```<xml_input_folder>```, this tool produces a corresponding .world file inside ```<world_output_folder>```.
 
 ***
-## batch_extract
+## predictor
+
+#### batch_extract.py
 Syntax: `$ python batch_extract.py`  
 Usage: this tool reconstruct the layouts of the environments. It takes in input a folder containing the batch of the .world and .png files of the environments that need to be analysed and produces a folder containing a subfolder for every environment, each subfolder containing the .xml file with the reconstructed layout as well as some additional debugging images. The parameters of this tool, including (but not limited to) the source and destination folders, are specified in the parameters.py module. Please refer to the thesis of Calabrese and Arcerito for additional information as to the effect of all the parameters.  
-
-## predictor
 
 #### analyzer.py  
 Syntax: `$ python analyzer.py <runs_folder> <layouts_folder> <voronoi_folder> <world_folder> <models_folder> <[optional args]>`  
