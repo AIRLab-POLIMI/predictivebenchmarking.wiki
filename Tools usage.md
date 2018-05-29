@@ -88,17 +88,17 @@ It requires the following parameters:
 * <voronoi_folder> is the folder in which the data related to the voronoi graph of each training dataset, as extracted by the Voronoi Extractor, is stored. At the top level, it must contain an <images> folder and a <pickle> folder. The <images> folder must contain a <datasetname_voronoi.png> file for each dataset that is comprised in the training set; the <pickle> folder, initially empty, is automatically populated by the analysis tool with a filtered logical model of the voronoi graphs of the <images> folder upon launch to speed up the computation of subsequent invocations of the tool;  
 * <world_folder> is the folder in which the Stage data of each training dataset, as used to perform the Stage simulations, is stored. At the top level, it must contain a <datasetname.world> and a <datasetname.png> file for each dataset that is comprised in the training set. This folder is used to establish which datasets should be considered part of the training set;  
 * <models_folder> is the output folder in which the tool stores the results of the correlation analyses performed on the training dataset;  
-* <--n_folds>: specifies the k number of folds of k-fold cross validation (default is 5);  
-* <--laser_range>: specifies the maximum range in meters of the virtual laser (default is 30);  
-* <--laser_fov>: specifies the field of view in degrees of the virtual laser (default is 270);  
-* <--min_rotation_distance>: specifies the minimum distance between two nodes for the computation of the travelled rotation (default is 0.5);  
-* <--linear_regression>: uses the linear regression technique for learning;  
-* <--feature_selection>: uses the feature selection technique for learning;  
-* <--elastic_net>: uses the ElasticNet regularized regression technique for learning (this is the default behavior);  
-* <--predictor>: specifies the predictor to be used with the linear regression machine learning technique (default is "overrideAll", which trains all possible predictors);  
-* <--debug_mode>: specifies whether the true trajectory length and true trajectory rotation features should be used. 0 disables them, 1 enables them in addition to the other features, 2 enables them with all other features disabled (default is 0);  
-* <--voronoi_progress>: if enabled, saves a snapshot of the Voronoi graph traversal process for each visited node. Note that this option considerably slows down the computation, and should be used for visualization and debugging purposes only;  
-* <--voronoi_progress_folder>: specifies the location where to save the Voronoi graph traversal snapshots if the Voronoi progress option is enabled. 
+* --n_folds: specifies the k number of folds of k-fold cross validation (default is 5);  
+* --laser_range: specifies the maximum range in meters of the virtual laser (default is 30);  
+* --laser_fov: specifies the field of view in degrees of the virtual laser (default is 270);  
+* --min_rotation_distance: specifies the minimum distance between two nodes for the computation of the travelled rotation (default is 0.5);  
+* --linear_regression: uses the linear regression technique for learning;  
+* --feature_selection: uses the feature selection technique for learning;  
+* --elastic_net: uses the ElasticNet regularized regression technique for learning (this is the default behavior);  
+* --predictor: specifies the predictor to be used with the linear regression machine learning technique (default is "overrideAll", which trains all possible predictors);  
+* --debug_mode: specifies whether the true trajectory length and true trajectory rotation features should be used. 0 disables them, 1 enables them in addition to the other features, 2 enables them with all other features disabled (default is 0);  
+* --voronoi_progress: if enabled, saves a snapshot of the Voronoi graph traversal process for each visited node. Note that this option considerably slows down the computation, and should be used for visualization and debugging purposes only;  
+* --voronoi_progress_folder: specifies the location where to save the Voronoi graph traversal snapshots if the Voronoi progress option is enabled. 
 
 #### predictor.py  
 Syntax: `$ python predictor.py <layouts_folder> <models_folder> <datasets_to_predict_folder>`  
@@ -106,7 +106,7 @@ Usage: This is the prediction tool of the framework. Its task is to use the mode
 It requires the following parameters:  
 
 * <layouts_folder> is the folder in which the layout information of each training dataset, as extracted by the Layout Extractor, is stored;  
-* <models_folder> is the input folder from which the tool loads the trained models')
+* <models_folder> is the input folder from which the tool loads the trained models;  
 * <datasets_to_predict_folder> is the folder in which all the data related to the datasets of the test set for which the tool must perform predictions is stored. At the top level, it must contain a <datasetname.world> and a <datasetname.png> file for each dataset that is comprised in the test set. Additionally, it must contain a <voronoi> folder, which in turn must contain an <images> folder and a <pickle> folder organized in the same way as the training voronoi folder.    
 
 ***
